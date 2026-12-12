@@ -1,69 +1,42 @@
-# React + TypeScript + Vite
+# SaaS Billing Admin
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Admin console for a SaaS business: client accounts, users, subscriptions, upgrade requests and invoices in one place, with dashboards for usage and revenue.
 
-Currently, two official plugins are available:
+> Status: the UI is built and runs on mock data (`src/services/mockData.ts`). The PostgreSQL data model is designed in Prisma (`prisma/schema.prisma`); wiring the UI to a real API is the next step.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## Expanding the ESLint configuration
+- **Dashboards:** an overview dashboard and an analytics dashboard with charts (Recharts)
+- **Accounts and users:** client account list and detail pages, user management with roles and status
+- **Subscriptions:** plans and tiers, subscription list, an upgrade flow, and a queue of upgrade or change requests to approve
+- **Invoices:** invoice list with line items and an invoice detail modal
+- **Audit log** panel for account changes
+- Light and dark themes, responsive layout, toasts
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Data model (Prisma, PostgreSQL)
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+`User`, `Account`, `Subscription`, `SubscriptionRequest`, `Invoice`, `InvoiceLineItem`, `AccountModule`, `SubscriptionModule`, `UsageSnapshot` and `AuditLog`, with enums for roles, statuses, plans and tiers.
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## Tech stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui (Radix UI), React Hook Form, Recharts, Prisma schema for PostgreSQL
+
+## Run it locally
+
+```bash
+git clone https://github.com/Mayank-SDE/saas-billing-admin.git
+cd saas-billing-admin
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Project structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+  components/      dashboards, lists, detail pages, modals
+  components/ui/   shadcn/ui primitives
+  services/        data services and mock data
+prisma/
+  schema.prisma    PostgreSQL data model
 ```
